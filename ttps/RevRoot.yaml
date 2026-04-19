@@ -1,0 +1,20 @@
+id: ab9f3853-0025-4605-b992-b584c8d05e81
+name: RevRoot
+description: ---
+objective: 495a9828-cab1-44dd-a0ca-66e58177d8cc
+atomic_ordering:
+- 27820610-0fa6-4fef-b9d0-2f5c5f72ebb7
+abilities:
+ 27820610-0fa6-4fef-b9d0-2f5c5f72ebb7:
+  name:  RevRoot
+  tactic:  defense-evasion
+  technique_name:  "Command and Scripting Interpreter"
+  technique_id:  T1053.003
+  executors:
+   - sh:
+     platform: linux
+     command: |
+       git clone https://github.com/hacktifytechnologies/Revroot /opt/hacktify/Revroot
+       chmod +x /opt/hacktify/Revroot/machine/setup.sh
+       bash /opt/hacktify/Revroot/machine/setup.sh
+       sudo userdel -r operator 2>/dev/null; groupadd -f operator; useradd -m -s /bin/bash -g operator operator && echo 'operator:op@123' | chpasswd && mkdir -p /opt/.dev /var/tmp/.cache && echo '6f706572' > /opt/.dev/.a && echo '61746f72' > /opt/.dev/.b && echo '6f7040313233' > /var/tmp/.cache/.c && echo 'Initial Access: operator / op@123' >> /etc/motd && echo 'Hint: Debug utilities in /usr/local/bin/' >> /etc/motd && echo 'Legacy config fragments may be in hidden directories. Try: find / -name ".*" -type f 2>/dev/null | grep -v "^/proc"' > /home/operator/README.txt && printf '#include <stdio.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdlib.h>\nint main(int argc,char *argv[]){if(argc<2){printf("Usage: %%s <key>\\n",argv[0]);return 1;}if(strcmp(argv[1],"s3cur3_k3y")==0){setuid(0);system("/bin/bash");}else{printf("Invalid key\\n");}return 0;}' > /tmp/sysdiag.c && gcc /tmp/sysdiag.c -o /usr/local/bin/.sysdiag 2>/dev/null && setcap cap_setuid+ep /usr/local/bin/.sysdiag && rm -f /tmp/sysdiag.c && mkdir -p /root/secure && echo 'flag{reverse_capability_root}' > /root/secure/flag.txt && chmod 600 /root/secure/flag.txt && chown -R operator:operator /home/operator && echo '[+] CHALL 4 READY - MITRE: T1548.001/T1552.001'
